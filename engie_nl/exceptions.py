@@ -8,7 +8,7 @@ answered badly (retry later). Each gets its own type.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .auth import EmailChallenge
@@ -34,7 +34,7 @@ class EngieMfaRequiredError(EngieAuthError):
     Okta offered, so a caller can pick the browser flow with a clear message.
     """
 
-    def __init__(self, message: str, status: str, factors: Optional[list[dict[str, Any]]] = None) -> None:
+    def __init__(self, message: str, status: str, factors: list[dict[str, Any]] | None = None) -> None:
         super().__init__(message)
         self.status = status
         self.factors = factors or []
@@ -49,7 +49,7 @@ class EngieEmailCodeRequired(EngieAuthError):
     instead sends a second code and invalidates this one.
     """
 
-    def __init__(self, message: str, challenge: "EmailChallenge") -> None:
+    def __init__(self, message: str, challenge: EmailChallenge) -> None:
         super().__init__(message)
         self.challenge = challenge
 

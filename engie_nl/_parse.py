@@ -7,9 +7,7 @@ one from the other would tie them together in a circle, so they live here.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
-from typing import Any, TypeVar
-
-T = TypeVar("T")
+from typing import Any
 
 Params = list[tuple[str, str]]
 
@@ -31,11 +29,11 @@ def as_dicts(data: Any) -> list[dict[str, Any]]:
     return []
 
 
-def parse_list(data: Any, model: Callable[[dict[str, Any]], T]) -> list[T]:
+def parse_list[T](data: Any, model: Callable[[dict[str, Any]], T]) -> list[T]:
     """Every object in a list response, as models. A non-list gives an empty list."""
     return [model(d) for d in as_dicts(data)]
 
 
-def parse_one(data: Any, model: Callable[[dict[str, Any]], T]) -> T | None:
+def parse_one[T](data: Any, model: Callable[[dict[str, Any]], T]) -> T | None:
     """One object response as a model, or None when the body was not an object."""
     return model(data) if isinstance(data, dict) else None

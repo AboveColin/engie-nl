@@ -37,7 +37,6 @@ Refresh always goes through :meth:`OktaAuth.refresh` with the refresh token
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import hashlib
 import json
@@ -292,7 +291,7 @@ class OktaAuth(SessionOwner):
             ) as resp:
                 data = await json_or_text(resp)
                 status = resp.status
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise EngieNetworkError(f"Okta interact request failed: {err}") from err
         _LOGGER.debug("Okta interact: HTTP %s", status)
         if status >= 400 or not isinstance(data, dict) or not data.get("interaction_handle"):
@@ -316,7 +315,7 @@ class OktaAuth(SessionOwner):
             ) as resp:
                 data = await json_or_text(resp)
                 status = resp.status
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise EngieNetworkError(f"Okta IDX request failed: {err}") from err
         _LOGGER.debug("Okta IDX step %s: HTTP %s, %s", step, status, _offer_summary(data))
         if not isinstance(data, dict):
@@ -474,7 +473,7 @@ class OktaAuth(SessionOwner):
                     if resp.status >= 500:
                         raise EngieNetworkError(detail)
                     raise EngieAuthError(detail)
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise EngieNetworkError(f"Okta token request failed: {err}") from err
         if not isinstance(data, dict):
             raise EngieAuthError("Okta token endpoint returned a non-JSON body")

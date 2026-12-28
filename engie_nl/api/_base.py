@@ -15,7 +15,7 @@ __all__ = ["ApiGroup", "Params", "as_dicts", "eans_param", "parse_list", "parse_
 class ApiGroup:  # pylint: disable=too-few-public-methods
     """One area of the gateway, bound to the client that owns the session."""
 
-    def __init__(self, client: "EngieClient") -> None:
+    def __init__(self, client: EngieClient) -> None:
         self._client = client
 
     async def _get(self, path: str, params: Params | None = None) -> Any:

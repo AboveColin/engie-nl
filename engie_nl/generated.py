@@ -16,15 +16,13 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from typing import Any, TypeVar
+from typing import Any
 
 from .models import _bool, _date, _dt, _int, _list, _num, _str
 from .models import Consumption, Register, Tariffs, Transaction, TransactionStatus
 
-_T = TypeVar("_T")
 
-
-def _obj(value: Any, factory: Callable[[dict[str, Any]], _T]) -> _T | None:
+def _obj[T](value: Any, factory: Callable[[dict[str, Any]], T]) -> T | None:
     """A nested object, or None when the gateway sent anything else."""
     return factory(value) if isinstance(value, dict) else None
 
