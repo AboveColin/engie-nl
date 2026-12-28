@@ -6,7 +6,6 @@ closed with the owner. Both classes need that same rule, so it lives once.
 
 from __future__ import annotations
 
-import asyncio
 from typing import Any
 
 import aiohttp
@@ -33,7 +32,7 @@ class SessionOwner:
         if self._owns_session and self._session is not None and not self._session.closed:
             await self._session.close()
 
-    async def __aenter__(self) -> "SessionOwner":
+    async def __aenter__(self) -> SessionOwner:
         return self
 
     async def __aexit__(self, *exc: object) -> None:
@@ -80,5 +79,5 @@ async def send(
             timeout=timeout,
         ) as resp:
             return resp.status, await json_or_text(resp)
-    except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+    except (TimeoutError, aiohttp.ClientError) as err:
         raise EngieNetworkError(f"{verb} {url} failed: {err or type(err).__name__}") from err
